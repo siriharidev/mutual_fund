@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Investment Portfolio</h2>
+
+    <div class="row mt-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <small>Total Invested</small>
+                <h4>₹{{ total_invested|floatformat:2 }}</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <small>Current Value</small>
+                <h4>₹{{ total_market_value|floatformat:2 }}</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <small>Profit / Loss</small>
+                <h4>₹{{ total_profit_loss|floatformat:2 }}</h4>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <small>Absolute Return</small>
+                <h4>{{ total_return|floatformat:2 }}%</h4>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between mt-4 mb-3">
+        <h4>Fund Holdings</h4>
+
+        <a href="{% url 'transaction_create' %}"
+           class="btn btn-primary">
+            Add Investment
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Fund</th>
+                    <th>Units</th>
+                    <th>Average NAV</th>
+                    <th>Current NAV</th>
+                    <th>Invested</th>
+                    <th>Market Value</th>
+                    <th>Profit / Loss</th>
+                    <th>Return</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in holdings %}
+
+                <tr>
+                    <td>{{ item.fund.scheme_name }}</td>
+
+                    <td>{{ item.units_held|floatformat:6 }}</td>
+
+                    <td>{{ item.average_purchase_nav|floatformat:4 }}</td>
+
+                    <td>{{ item.current_nav|floatformat:4 }}</td>
+
+                    <td>₹{{ item.invested_amount|floatformat:2 }}</td>
+
+                    <td>₹{{ item.market_value|floatformat:2 }}</td>
+
+                    <td>₹{{ item.profit_loss|floatformat:2 }}</td>
+
+                    <td>{{ item.absolute_return|floatformat:2 }}%</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8">
+                        No investment holdings available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'transactions' %}"
+       class="btn btn-outline-secondary">
+        View All Transactions
+    </a>
+
+</div>
+
+{% endblock %}

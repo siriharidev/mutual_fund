@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2>NAV History</h2>
+            <p>{{ fund.scheme_name }}</p>
+        </div>
+
+        <a href="{% url 'fund_detail' fund.scheme_code %}"
+           class="btn btn-outline-secondary">
+            Back to Fund
+        </a>
+    </div>
+
+    <div class="card p-3 mb-3">
+        <div class="row">
+            <div class="col-md-4">
+                <strong>Total NAV Records</strong>
+                <h4>{{ total_records }}</h4>
+            </div>
+
+            <div class="col-md-4">
+                <strong>Last History Sync</strong>
+                <p>{{ fund.history_last_synced|default:"Never" }}</p>
+            </div>
+
+            <div class="col-md-4">
+                <strong>Latest NAV</strong>
+                <h4>{{ fund.latest_nav|default:"-" }}</h4>
+            </div>
+        </div>
+
+        {% if fund.history_sync_error %}
+            <div class="alert alert-danger mt-2">
+                {{ fund.history_sync_error }}
+            </div>
+        {% endif %}
+
+        <form method="post"
+              action="{% url 'sync_history' fund.scheme_code %}">
+            {% csrf_token %}
+            <button class="btn btn-primary">
+                Synchronize Full NAV History
+            </button>
+        </form>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>NAV Date</th>
+                    <th>NAV Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in page %}
+                <tr>
+                    <td>{{ record.nav_date|date:"d-M-Y" }}</td>
+                    <td>{{ record.nav|floatformat:6 }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">
+                        No historical NAV data available.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-between">
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}">
+                Previous
+            </a>
+        {% endif %}
+
+        <span>
+            Page {{ page.number }} of {{ page.paginator.num_pages }}
+        </span>
+
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}">
+                Next
+            </a>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">Portfolio Dashboard</h2>
+
+<div class="row g-3">
+
+    <div class="col-md-3 col-6">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-label">
+                    Invested Amount
+                </div>
+                <div class="metric-value">
+                    ₹{{ invested_amount }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-label">
+                    Current Value
+                </div>
+                <div class="metric-value text-primary">
+                    ₹{{ current_value }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-label">
+                    Profit / Loss
+                </div>
+                <div class="metric-value">
+                    ₹{{ profit_loss }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="card metric-card">
+            <div class="card-body">
+                <div class="metric-label">
+                    Portfolio XIRR
+                </div>
+                <div class="metric-value">
+                    {% if xirr %}
+                        {{ xirr }}%
+                    {% else %}
+                        —
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-3 mt-3">
+
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <h6>Total Funds</h6>
+                <h3>{{ total_funds }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <h6>Tracked Funds</h6>
+                <h3>{{ tracked_funds }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card metric-card">
+            <div class="card-body">
+                <h6>Transactions</h6>
+                <h3>{{ total_transactions }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card metric-card mt-4">
+    <div class="card-body">
+        <h5>Recent Transactions</h5>
+        <p class="text-muted">
+            No transactions available.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

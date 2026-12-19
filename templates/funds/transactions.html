@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-3">
+        <h2>Investment Transactions</h2>
+
+        <a href="{% url 'transaction_create' %}"
+           class="btn btn-primary">
+            Add Transaction
+        </a>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Fund</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>NAV</th>
+                    <th>Units</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for transaction in page %}
+
+                <tr>
+                    <td>{{ transaction.transaction_date }}</td>
+                    <td>{{ transaction.fund.scheme_name }}</td>
+                    <td>{{ transaction.get_transaction_type_display }}</td>
+                    <td>₹{{ transaction.amount|floatformat:2 }}</td>
+                    <td>{{ transaction.nav|floatformat:6 }}</td>
+                    <td>{{ transaction.units|floatformat:6 }}</td>
+
+                    <td>
+                        <a href="{% url 'transaction_edit' transaction.id %}"
+                           class="btn btn-sm btn-outline-primary">
+                            Edit
+                        </a>
+
+                        <form method="post"
+                              action="{% url 'transaction_delete' transaction.id %}"
+                              class="d-inline">
+                            {% csrf_token %}
+
+                            <button class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Delete this transaction?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">No transactions recorded.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="d-flex justify-content-between">
+
+        {% if page.has_previous %}
+            <a href="?page={{ page.previous_page_number }}">
+                Previous
+            </a>
+        {% endif %}
+
+        <span>
+            Page {{ page.number }} of {{ page.paginator.num_pages }}
+        </span>
+
+        {% if page.has_next %}
+            <a href="?page={{ page.next_page_number }}">
+                Next
+            </a>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

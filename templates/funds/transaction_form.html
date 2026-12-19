@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+
+<link
+    href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"
+    rel="stylesheet"
+/>
+
+<style>
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 38px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+    }
+
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered {
+        line-height: 36px;
+        padding-left: 12px;
+    }
+
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow {
+        height: 36px;
+    }
+
+    .select2-dropdown {
+        border-color: #ced4da;
+    }
+
+    .select2-search__field {
+        padding: 8px !important;
+    }
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center">
+
+        <h2>{{ page_title }}</h2>
+
+        <a href="{% url 'transactions' %}"
+           class="btn btn-outline-secondary">
+            Back to Transactions
+        </a>
+
+    </div>
+
+    <div class="card p-4 mt-3">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="mb-3">
+
+                    <label for="{{ field.id_for_label }}"
+                           class="form-label fw-semibold">
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <div class="form-text">
+                            {{ field.help_text }}
+                        </div>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="mb-3">
+
+                <a href="{% url 'catalogue' %}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <i class="bi bi-search"></i>
+                    Can't find your fund? Browse fund catalogue
+
+                </a>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    Save Transaction
+
+                </button>
+
+                <a href="{% url 'transactions' %}"
+                   class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+
+$(document).ready(function() {
+
+    $('.fund-search').select2({
+
+        placeholder: 'Search scheme name or code...',
+
+        allowClear: true,
+
+        width: '100%',
+
+        minimumResultsForSearch: 0
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

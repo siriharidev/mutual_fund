@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Portfolio Analytics</h2>
+
+    <p class="text-muted">
+        Valuation date: {{ valuation_date|date:"d-M-Y" }}
+    </p>
+
+    <div class="row mt-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 h-100">
+                <small>Portfolio XIRR</small>
+
+                <h3>
+                    {% if portfolio_xirr != None %}
+                        {{ portfolio_xirr|floatformat:2 }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 h-100">
+                <small>Net Cash Invested</small>
+
+                <h3>
+                    ₹{{ total_invested|floatformat:2 }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 h-100">
+                <small>Current Portfolio Value</small>
+
+                <h3>
+                    ₹{{ total_market_value|floatformat:2 }}
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="mt-4 mb-3">Fund Performance</h4>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover">
+
+            <thead>
+                <tr>
+                    <th>Fund</th>
+                    <th>Units</th>
+                    <th>Market Value</th>
+                    <th>XIRR</th>
+                    <th>1 Month</th>
+                    <th>3 Months</th>
+                    <th>1 Year</th>
+                    <th>Volatility</th>
+                    <th>Max Drawdown</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in fund_results %}
+
+                <tr>
+                    <td>{{ item.fund.scheme_name }}</td>
+
+                    <td>{{ item.units|floatformat:4 }}</td>
+
+                    <td>
+                        ₹{{ item.market_value|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {% if item.xirr != None %}
+                            {{ item.xirr|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.return_1m != None %}
+                            {{ item.return_1m|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.return_3m != None %}
+                            {{ item.return_3m|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.return_1y != None %}
+                            {{ item.return_1y|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.volatility != None %}
+                            {{ item.volatility|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if item.max_drawdown != None %}
+                            {{ item.max_drawdown|floatformat:2 }}%
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="9">
+                        No tracked fund data available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <h4 class="mt-4">Portfolio Allocation</h4>
+
+    {% for item in fund_results %}
+
+        {% if item.market_value > 0 %}
+
+        <div class="mb-3">
+
+            <div class="d-flex justify-content-between">
+                <span>{{ item.fund.scheme_name }}</span>
+
+                <strong>
+                    {{ item.allocation|floatformat:2 }}%
+                </strong>
+            </div>
+
+            <div class="progress" style="height: 12px;">
+
+                <div
+                    class="progress-bar"
+                    role="progressbar"
+                    
+                    style="width: {{ item.allocation }}%;"
+                    aria-valuenow="{{ item.allocation }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

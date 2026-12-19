@@ -1,0 +1,77 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    min-height: 60px;
+}
+
+.sidebar {
+    background: #ffffff;
+    min-height: calc(100vh - 60px);
+    border-right: 1px solid #dee2e6;
+    padding: 20px 10px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px 15px;
+    color: #343a40;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover {
+    background: #e9f0ff;
+    color: #0d6efd;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+.menu-heading {
+    font-size: 11px;
+    font-weight: bold;
+    color: #6c757d;
+    margin: 25px 15px 10px;
+}
+
+.content {
+    padding: 25px;
+}
+
+.metric-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.metric-label {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.metric-value {
+    font-size: 26px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+    .sidebar {
+        min-height: auto;
+    }
+
+    .content {
+        padding: 15px;
+    }
+}
+
+/* CSS */
+.dynamic-width {
+    width: calc(var(--val) * 1%);
+  }
+  

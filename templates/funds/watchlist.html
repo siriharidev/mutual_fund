@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>My Tracked Funds</h2>
+
+    <form method="post"
+    action="{% url 'sync_all_history' %}"
+    class="mb-3">
+    {% csrf_token %}
+
+    <button class="btn btn-primary">
+    Synchronize All Tracked Funds
+    </button>
+    </form>
+
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Scheme Code</th>
+                <th>Scheme Name</th>
+                <th>Latest NAV</th>
+                <th>NAV Date</th>
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for fund in funds %}
+            <tr>
+                <td>{{ fund.scheme_code }}</td>
+                <td>{{ fund.scheme_name }}</td>
+                <td>{{ fund.latest_nav|default:"-" }}</td>
+                <td>{{ fund.latest_nav_date|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'fund_detail' fund.scheme_code %}">
+                        Details
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">
+                    No funds tracked yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

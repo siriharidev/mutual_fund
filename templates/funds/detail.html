@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>{{ fund.scheme_name }}</h2>
+
+    <p>Scheme Code: {{ fund.scheme_code }}</p>
+
+    <div class="card p-4 mb-4">
+        <h5>Latest NAV</h5>
+        <h2>{{ fund.latest_nav|default:"Not synchronized" }}</h2>
+
+        <p>
+            NAV Date: {{ fund.latest_nav_date|default:"-" }}
+        </p>
+
+        <p>
+            Last synchronized: {{ fund.last_synced|default:"Never" }}
+        </p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if fund.is_tracked %}
+            <button
+                name="action"
+                value="untrack"
+                class="btn btn-outline-danger"
+            >
+                Remove from Watchlist
+            </button>
+        {% else %}
+            <button
+                name="action"
+                value="track"
+                class="btn btn-success"
+            >
+                Add to Watchlist
+            </button>
+        {% endif %}
+
+        <button
+            name="action"
+            value="sync"
+            class="btn btn-primary"
+        >
+            Synchronize Latest NAV
+        </button>
+    </form>
+
+    <a href="{% url 'fund_history' fund.scheme_code %}"
+    class="btn btn-outline-primary mt-3">
+     View NAV History
+ </a>
+ 
+</div>
+
+{% endblock %}
